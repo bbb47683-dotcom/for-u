@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>For You 💖 - Special Edition</title>
+<style>
+    body {
+        background-image: url('flower.jpg');
+        background-color: #fce4ec;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.85);
+        padding: 30px 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        z-index: 10;
+        backdrop-filter: blur(5px);
+        max-width: 400px;
+        width: 90%;
+    }
+
+    #page2 { display: none; }
+
+    h1 { color: #d63384; font-size: 2.2em; margin-bottom: 20px; }
+    
+    input, textarea {
+        padding: 12px 15px;
+        border-radius: 15px;
+        border: 2px solid #ffb6c1;
+        margin-bottom: 15px;
+        text-align: center;
+        font-size: 16px;
+        width: 100%;
+        box-sizing: border-box;
+        outline: none;
+    }
+    
+    textarea { height: 100px; text-align: left; resize: none; }
+
+    button {
+        display: block;
+        margin: 10px auto;
+        padding: 12px 25px;
+        border-radius: 25px;
+        border: none;
+        background: linear-gradient(45deg, #ff69b4, #ff1493);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 100%;
+    }
+
+    button:hover { transform: translateY(-2px); box-shadow: 0 6px 8px rgba(0,0,0,0.15); }
+    .nav-btn { background: #8b004b; margin-top: 20px; font-size: 14px; opacity: 0.8; }
+
+    /* กรอบข้อความแบบที่ 2 */
+    #message {
+        font-size: 20px;
+        font-weight: bold;
+        color: #8b004b;
+        margin: 20px 0; /* เพิ่มระยะห่างบนล่าง */
+        padding: 18px 25px;
+        border-radius: 30px;
+        background-color: #fff;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid transparent;
+        background-image: linear-gradient(white, white), linear-gradient(45deg, #ff69b4, #ff1493, #ffb6c1);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+        animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #message::before { content: "💝"; position: absolute; top: -15px; left: -15px; font-size: 20px; }
+    #message::after { content: "💖"; position: absolute; bottom: -15px; right: -15px; font-size: 20px; }
+
+    @keyframes popIn {
+        0% { opacity: 0; transform: scale(0.8); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255, 105, 180, 0.7);
+        animation: float-and-spin 4s linear forwards;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    @keyframes float-and-spin {
+        0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+        10% { opacity: 1; }
+        100% { transform: translateY(-100px) rotate(180deg) scale(1.5); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="container" id="page1">
+        <h1>💖 For you ❕</h1>
+        <input type="text" id="name" placeholder="Type your name 💌">
+        
+        <button onclick="showLove()">💌 something I want to tell u </button>
+        
+        <div id="message">กดปุ่มดูสิ 💕</div>
+
+        <div style="display: flex; gap: 10px;">
+            <button onclick="playMusic()">▶️ play </button>
+            <button onclick="stopMusic()">⏹ stop </button>
+        </div>
+        
+        <button class="nav-btn" onclick="nextPage()">อยากบอกอะไรเราไหม? จิ้ม ⮕</button>
+    </div>
+
+    <div class="container" id="page2">
+        <h1>💌 Message for Me</h1>
+        <p style="color: #d63384;">มีอะไรอยากบอกเราไหมคะ?</p>
+        
+        <form action="https://formspree.io/f/YOUR_ID_HERE" method="POST">
+            <textarea name="message" placeholder="พิมพ์ข้อความตรงนี้เลย..."></textarea>
+            <button type="submit">ส่งหาเธอ 💖</button>
+        </form>
+        
+        <button class="nav-btn" onclick="prevPage()">⬅ ย้อนกลับ</button>
+    </div>
+
+    <audio id="bgmusic" loop>
+        <source src="love.mp3" type="audio/mpeg">
+    </audio>
+
+<script>
+    const messages = [
+        "รัก {name} ม๊ากกกมากมกากมากก 💕",
+        "{name} อ้วนนิ้ ❤️",
+        "ขอ{name}เป็นแฟนได้ไหม อ๋อเป็นอยู่แล้ว eiei",
+        "คิดถึง {name} มากกก ",
+        "{name}จะกลับได้ยังง",
+        "อันนี้แฟนใครคะ น่ารักนะ",
+        "กลัวเตียงแย่งเธอไป",
+        "สาวRoboloxมันดีกว่าชั้นตรงไหน",
+        "คิดถึงแล้วเนี้ย ไม่มีแฟนมาจุ๊บ "
+    ];
+
+    function showLove() {
+        let nameInput = document.getElementById("name");
+        let name = nameInput.value;
+        let msgDiv = document.getElementById("message");
+        
+        if(name.trim() === "") {
+            msgDiv.innerText = "ใส่ชื่อก่อนน้า 😳";
+            return;
+        }
+
+        let msg = messages[Math.floor(Math.random() * messages.length)];
+        msgDiv.innerText = msg.replace("{name}", name);
+
+        msgDiv.style.animation = 'none';
+        msgDiv.offsetHeight; 
+        msgDiv.style.animation = null;
+
+        createHearts(15); 
+    }
+
+    function playMusic() {
+        document.getElementById("bgmusic").play().catch(e => console.log("Music Blocked"));
+        createHearts(5);
+    }
+
+    function stopMusic() {
+        document.getElementById("bgmusic").pause();
+    }
+
+    function nextPage() {
+        document.getElementById('page1').style.display = 'none';
+        document.getElementById('page2').style.display = 'block';
+    }
+
+    function prevPage() {
+        document.getElementById('page2').style.display = 'none';
+        document.getElementById('page1').style.display = 'block';
+    }
+
+    function createHearts(amount = 8) {
+        for(let i=0; i<amount; i++) {
+            let heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerText = "💖";
+            heart.style.left = Math.random()*100 + "vw";
+            heart.style.fontSize = Math.random()*20 + 15 + "px"; 
+            heart.style.animationDuration = Math.random()*2 + 3 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+    }
+</script>
+
+</body>
+</html>
